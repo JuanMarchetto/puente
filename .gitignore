@@ -1,0 +1,40 @@
+# Rust
+target/
+Cargo.lock
+
+# Node
+node_modules/
+.env
+.env.*
+
+# Anchor
+.anchor/
+
+# Surfpool
+.surfpool/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Puente runtime
+.puente.json
+/tmp/
+
+# Foundry build artifacts
+contracts/cache/
+contracts/out/
+
+# Internal docs (not for public repo)
+docs/review/
+docs/plans/
+
+# Validation deps (keep scripts, ignore deps)
+validation/*/node_modules/
+validation/*/package-lock.json

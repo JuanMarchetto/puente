@@ -1,0 +1,22 @@
+[package]
+name = "puente-cli"
+description = "CLI for Puente — local cross-chain testing for LayerZero V2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "puente"
+path = "src/main.rs"
+
+[dependencies]
+puente = { path = "../puente", version = "0.1.0" }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio-tungstenite = { workspace = true }
+futures-util = { workspace = true }
+serde_json = { workspace = true }

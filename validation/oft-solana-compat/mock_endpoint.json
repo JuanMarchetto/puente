@@ -1,0 +1,1291 @@
+{
+  "address": "7w8sVmPHdrWSbdHbALSMF1e6PZizBkezTRKxmm7pZ5UT",
+  "metadata": {
+    "name": "mock_endpoint",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "CPI-compatible mock of LayerZero V2 Endpoint for local testing"
+  },
+  "instructions": [
+    {
+      "name": "clear",
+      "docs": [
+        "Clear verified payload. CPI-compatible — called by OApp in lz_receive."
+      ],
+      "discriminator": [
+        250,
+        39,
+        28,
+        213,
+        123,
+        163,
+        133,
+        5
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "docs": [
+            "OApp PDA or delegate."
+          ],
+          "signer": true
+        },
+        {
+          "name": "oapp_registry"
+        },
+        {
+          "name": "nonce"
+        },
+        {
+          "name": "payload_hash",
+          "docs": [
+            "Close PayloadHash and return lamports to endpoint PDA."
+          ],
+          "writable": true
+        },
+        {
+          "name": "endpoint",
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "ClearParams"
+            }
+          }
+        }
+      ],
+      "returns": {
+        "array": [
+          "u8",
+          32
+        ]
+      }
+    },
+    {
+      "name": "clear_compose",
+      "docs": [
+        "Mark compose as received. CPI-compatible."
+      ],
+      "discriminator": [
+        118,
+        1,
+        18,
+        142,
+        95,
+        175,
+        21,
+        125
+      ],
+      "accounts": [
+        {
+          "name": "to",
+          "docs": [
+            "Compose recipient (must sign)."
+          ],
+          "signer": true
+        },
+        {
+          "name": "compose_message",
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "ClearComposeParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "init_nonce",
+      "docs": [
+        "Create Nonce PDA for a pathway. Must be called before send()."
+      ],
+      "discriminator": [
+        204,
+        171,
+        16,
+        214,
+        182,
+        191,
+        27,
+        196
+      ],
+      "accounts": [
+        {
+          "name": "delegate",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "oapp_registry"
+        },
+        {
+          "name": "nonce",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitNonceParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "initialize",
+      "docs": [
+        "Bootstrap mock endpoint: EndpointSettings, Treasury, SendLibraryConfig, MessageLibInfo."
+      ],
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "endpoint",
+          "writable": true
+        },
+        {
+          "name": "treasury",
+          "docs": [
+            "Treasury PDA that receives native fees from send()."
+          ],
+          "writable": true
+        },
+        {
+          "name": "default_send_library_config",
+          "docs": [
+            "SendLibraryConfig for (sender=self, dst_eid). Created as default.",
+            "NOTE: This is a default config; per-oapp configs are created during register."
+          ],
+          "writable": true
+        },
+        {
+          "name": "message_lib_info",
+          "docs": [
+            "MessageLibInfo — mock endpoint is its own messagelib."
+          ],
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitializeParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "mock_verify",
+      "docs": [
+        "MOCK-ONLY: Create PayloadHash and increment inbound_nonce."
+      ],
+      "discriminator": [
+        211,
+        50,
+        89,
+        220,
+        110,
+        88,
+        17,
+        221
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "nonce",
+          "writable": true
+        },
+        {
+          "name": "payload_hash",
+          "writable": true
+        },
+        {
+          "name": "endpoint",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "MockVerifyParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pause",
+      "docs": [
+        "Pause the endpoint."
+      ],
+      "discriminator": [
+        211,
+        22,
+        221,
+        251,
+        74,
+        121,
+        193,
+        47
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "endpoint",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "quote",
+      "docs": [
+        "Quote send fee. CPI-compatible with real endpoint."
+      ],
+      "discriminator": [
+        149,
+        42,
+        109,
+        247,
+        134,
+        146,
+        213,
+        123
+      ],
+      "accounts": [
+        {
+          "name": "send_library_program"
+        },
+        {
+          "name": "send_library_config"
+        },
+        {
+          "name": "default_send_library_config"
+        },
+        {
+          "name": "send_library_info"
+        },
+        {
+          "name": "endpoint"
+        },
+        {
+          "name": "nonce"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "QuoteParams"
+            }
+          }
+        }
+      ],
+      "returns": {
+        "defined": {
+          "name": "MessagingFee"
+        }
+      }
+    },
+    {
+      "name": "register_oapp",
+      "docs": [
+        "Register OApp — create OAppRegistry PDA."
+      ],
+      "discriminator": [
+        129,
+        89,
+        71,
+        68,
+        11,
+        82,
+        210,
+        125
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "oapp",
+          "docs": [
+            "The OApp's PDA (must sign)."
+          ],
+          "signer": true
+        },
+        {
+          "name": "oapp_registry",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "RegisterOAppParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "send",
+      "docs": [
+        "Send cross-chain message. CPI-compatible with real endpoint."
+      ],
+      "discriminator": [
+        102,
+        251,
+        20,
+        187,
+        65,
+        75,
+        12,
+        69
+      ],
+      "accounts": [
+        {
+          "name": "sender",
+          "docs": [
+            "OApp PDA that signs the send."
+          ],
+          "signer": true
+        },
+        {
+          "name": "send_library_program"
+        },
+        {
+          "name": "send_library_config"
+        },
+        {
+          "name": "default_send_library_config"
+        },
+        {
+          "name": "send_library_info"
+        },
+        {
+          "name": "endpoint"
+        },
+        {
+          "name": "nonce",
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SendParams"
+            }
+          }
+        }
+      ],
+      "returns": {
+        "defined": {
+          "name": "MessagingReceipt"
+        }
+      }
+    },
+    {
+      "name": "send_compose",
+      "docs": [
+        "Create ComposedMessageHash PDA. CPI-compatible."
+      ],
+      "discriminator": [
+        75,
+        38,
+        228,
+        168,
+        43,
+        39,
+        238,
+        229
+      ],
+      "accounts": [
+        {
+          "name": "from",
+          "docs": [
+            "OApp PDA (from)."
+          ],
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "compose_message",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SendComposeParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_config",
+      "docs": [
+        "Accept set_config CPI — no-op internally."
+      ],
+      "discriminator": [
+        108,
+        158,
+        154,
+        175,
+        212,
+        98,
+        52,
+        66
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "oapp_registry"
+        },
+        {
+          "name": "message_lib_info"
+        },
+        {
+          "name": "message_lib"
+        },
+        {
+          "name": "message_lib_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SetConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_delegate",
+      "docs": [
+        "Update OApp delegate."
+      ],
+      "discriminator": [
+        242,
+        30,
+        46,
+        76,
+        108,
+        235,
+        128,
+        181
+      ],
+      "accounts": [
+        {
+          "name": "oapp",
+          "signer": true
+        },
+        {
+          "name": "oapp_registry",
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SetDelegateParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unpause",
+      "docs": [
+        "Unpause the endpoint."
+      ],
+      "discriminator": [
+        169,
+        144,
+        4,
+        38,
+        10,
+        141,
+        188,
+        255
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "endpoint",
+          "writable": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ComposeMessageState",
+      "discriminator": [
+        55,
+        107,
+        79,
+        254,
+        243,
+        22,
+        172,
+        240
+      ]
+    },
+    {
+      "name": "EndpointSettings",
+      "discriminator": [
+        221,
+        232,
+        73,
+        56,
+        10,
+        66,
+        72,
+        14
+      ]
+    },
+    {
+      "name": "MessageLibInfo",
+      "discriminator": [
+        103,
+        102,
+        218,
+        28,
+        204,
+        135,
+        71,
+        14
+      ]
+    },
+    {
+      "name": "Nonce",
+      "discriminator": [
+        143,
+        197,
+        147,
+        95,
+        106,
+        165,
+        50,
+        43
+      ]
+    },
+    {
+      "name": "OAppRegistry",
+      "discriminator": [
+        6,
+        152,
+        199,
+        30,
+        217,
+        50,
+        69,
+        149
+      ]
+    },
+    {
+      "name": "PayloadHash",
+      "discriminator": [
+        96,
+        28,
+        106,
+        145,
+        103,
+        32,
+        186,
+        70
+      ]
+    },
+    {
+      "name": "SendLibraryConfig",
+      "discriminator": [
+        61,
+        238,
+        31,
+        72,
+        251,
+        117,
+        66,
+        176
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Paused",
+      "msg": "Bridge is paused"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidPayloadHash",
+      "msg": "Invalid payload hash"
+    },
+    {
+      "code": 6002,
+      "name": "NonceMismatch",
+      "msg": "Nonce mismatch — expected sequential delivery"
+    },
+    {
+      "code": 6003,
+      "name": "ComposeAlreadyReceived",
+      "msg": "Compose already received"
+    }
+  ],
+  "types": [
+    {
+      "name": "ClearComposeParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "from",
+            "type": "pubkey"
+          },
+          {
+            "name": "guid",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "index",
+            "type": "u16"
+          },
+          {
+            "name": "message",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ClearParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "receiver",
+            "type": "pubkey"
+          },
+          {
+            "name": "src_eid",
+            "type": "u32"
+          },
+          {
+            "name": "sender",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "guid",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "message",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ComposeMessageState",
+      "docs": [
+        "Compose message state. Matches real ComposeMessageState layout exactly."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "received",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConfigParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "config_type",
+            "type": "u32"
+          },
+          {
+            "name": "config",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EndpointSettings",
+      "docs": [
+        "Mock endpoint settings. Matches real EndpointSettings layout for eid/admin/bump",
+        "but adds mock-specific fields (paused, quote_fee)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "eid",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "quote_fee",
+            "docs": [
+              "Fee returned by quote() in lamports."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitNonceParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "local_oapp",
+            "type": "pubkey"
+          },
+          {
+            "name": "remote_eid",
+            "type": "u32"
+          },
+          {
+            "name": "remote_oapp",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "eid",
+            "type": "u32"
+          },
+          {
+            "name": "dst_eid",
+            "docs": [
+              "Destination EID for creating the default send library config."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "quote_fee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MessageLibInfo",
+      "docs": [
+        "Message lib info. Matches real MessageLibInfo layout exactly."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "message_lib_type",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "message_lib_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MessagingFee",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "native_fee",
+            "type": "u64"
+          },
+          {
+            "name": "lz_token_fee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MessagingReceipt",
+      "docs": [
+        "Return type matching real endpoint's MessagingReceipt."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "guid",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "fee",
+            "type": {
+              "defined": {
+                "name": "MessagingFee"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MockVerifyParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "src_eid",
+            "type": "u32"
+          },
+          {
+            "name": "sender",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "receiver",
+            "type": "pubkey"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "guid",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "message",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nonce",
+      "docs": [
+        "Nonce tracking. Matches real Nonce layout exactly."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "outbound_nonce",
+            "type": "u64"
+          },
+          {
+            "name": "inbound_nonce",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OAppRegistry",
+      "docs": [
+        "OApp registration. Matches real OAppRegistry layout exactly."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "delegate",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PayloadHash",
+      "docs": [
+        "Payload hash for receive verification. Matches real PayloadHash layout exactly."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "QuoteParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "sender",
+            "type": "pubkey"
+          },
+          {
+            "name": "dst_eid",
+            "type": "u32"
+          },
+          {
+            "name": "receiver",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "message",
+            "type": "bytes"
+          },
+          {
+            "name": "options",
+            "type": "bytes"
+          },
+          {
+            "name": "pay_in_lz_token",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RegisterOAppParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "delegate",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SendComposeParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "to",
+            "type": "pubkey"
+          },
+          {
+            "name": "guid",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "index",
+            "type": "u16"
+          },
+          {
+            "name": "message",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SendLibraryConfig",
+      "docs": [
+        "Send library config. Matches real SendLibraryConfig layout exactly.",
+        "In the mock, message_lib always points to the mock endpoint itself."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "message_lib",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SendParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "dst_eid",
+            "type": "u32"
+          },
+          {
+            "name": "receiver",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "message",
+            "type": "bytes"
+          },
+          {
+            "name": "options",
+            "type": "bytes"
+          },
+          {
+            "name": "native_fee",
+            "type": "u64"
+          },
+          {
+            "name": "lz_token_fee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetConfigParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "oapp",
+            "type": "pubkey"
+          },
+          {
+            "name": "lib",
+            "type": "pubkey"
+          },
+          {
+            "name": "params",
+            "type": {
+              "defined": {
+                "name": "ConfigParams"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetDelegateParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "delegate",
+            "type": "pubkey"
+          }
+        ]
+      }
+    }
+  ]
+}

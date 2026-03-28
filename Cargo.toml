@@ -1,0 +1,62 @@
+[workspace]
+resolver = "2"
+members = ["crates/puente", "crates/puente-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/puentedev/puente"
+readme = "README.md"
+keywords = ["layerzero", "solana", "cross-chain", "testing", "bridge"]
+categories = ["development-tools::testing", "cryptography::cryptocurrencies"]
+rust-version = "1.85"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Config
+toml = "0.8"
+
+# Crypto
+sha2 = "0.10"
+
+# WebSocket
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-native-roots"] }
+futures-util = "0.3"
+
+# Solana RPC
+solana-client = "2.2"
+solana-sdk = "2.2"
+solana-account-decoder = "2.2"
+solana-transaction-status = "2.2"
+
+# OpenSSL vendored (for solana-client when system openssl-dev not available)
+openssl = { version = "0.10", features = ["vendored"] }
+
+# Base58/Base64
+bs58 = "0.5"
+base64 = "0.22"
+
+# Keccak256 for EVM event topics
+tiny-keccak = { version = "2.0", features = ["keccak"] }
+
+# HTTP client for EVM RPC
+ureq = { version = "3", features = ["json"] }

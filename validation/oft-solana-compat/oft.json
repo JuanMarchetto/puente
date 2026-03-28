@@ -1,0 +1,1366 @@
+{
+  "address": "7NU4BhFNb3D6WxUrR4XZqJTBdPZgwuvcSqCbkxgwXyxA",
+  "metadata": {
+    "name": "oft",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "init_oft",
+      "discriminator": [
+        182,
+        169,
+        147,
+        16,
+        201,
+        45,
+        76,
+        23
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "oft_store",
+          "writable": true
+        },
+        {
+          "name": "lz_receive_types_accounts",
+          "writable": true
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "token_escrow",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitOFTParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lz_receive",
+      "discriminator": [
+        8,
+        179,
+        120,
+        109,
+        33,
+        118,
+        189,
+        80
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "peer",
+          "writable": true
+        },
+        {
+          "name": "oft_store",
+          "writable": true
+        },
+        {
+          "name": "token_escrow",
+          "writable": true
+        },
+        {
+          "name": "to_address"
+        },
+        {
+          "name": "token_dest",
+          "writable": true
+        },
+        {
+          "name": "token_mint",
+          "writable": true
+        },
+        {
+          "name": "mint_authority",
+          "optional": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "associated_token_program"
+        },
+        {
+          "name": "system_program"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "LzReceiveParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lz_receive_types",
+      "discriminator": [
+        221,
+        17,
+        246,
+        159,
+        248,
+        128,
+        31,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "oft_store"
+        },
+        {
+          "name": "token_mint"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "LzReceiveParams"
+            }
+          }
+        }
+      ],
+      "returns": {
+        "vec": {
+          "defined": {
+            "name": "LzAccount"
+          }
+        }
+      }
+    },
+    {
+      "name": "oft_version",
+      "discriminator": [
+        179,
+        115,
+        253,
+        187,
+        88,
+        22,
+        80,
+        64
+      ],
+      "accounts": [],
+      "args": [],
+      "returns": {
+        "defined": {
+          "name": "Version"
+        }
+      }
+    },
+    {
+      "name": "quote_oft",
+      "discriminator": [
+        179,
+        255,
+        92,
+        202,
+        251,
+        82,
+        82,
+        118
+      ],
+      "accounts": [
+        {
+          "name": "oft_store"
+        },
+        {
+          "name": "peer"
+        },
+        {
+          "name": "token_mint"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "QuoteOFTParams"
+            }
+          }
+        }
+      ],
+      "returns": {
+        "defined": {
+          "name": "QuoteOFTResult"
+        }
+      }
+    },
+    {
+      "name": "quote_send",
+      "discriminator": [
+        207,
+        0,
+        49,
+        214,
+        160,
+        211,
+        76,
+        211
+      ],
+      "accounts": [
+        {
+          "name": "oft_store"
+        },
+        {
+          "name": "peer"
+        },
+        {
+          "name": "token_mint"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "QuoteSendParams"
+            }
+          }
+        }
+      ],
+      "returns": {
+        "defined": {
+          "name": "MessagingFee"
+        }
+      }
+    },
+    {
+      "name": "send",
+      "discriminator": [
+        102,
+        251,
+        20,
+        187,
+        65,
+        75,
+        12,
+        69
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "peer",
+          "writable": true
+        },
+        {
+          "name": "oft_store",
+          "writable": true
+        },
+        {
+          "name": "token_source",
+          "writable": true
+        },
+        {
+          "name": "token_escrow",
+          "writable": true
+        },
+        {
+          "name": "token_mint",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SendParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_oft_config",
+      "discriminator": [
+        55,
+        126,
+        87,
+        217,
+        159,
+        66,
+        24,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "oft_store",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SetOFTConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_pause",
+      "discriminator": [
+        63,
+        32,
+        154,
+        2,
+        56,
+        103,
+        79,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "docs": [
+            "pauser or unpauser"
+          ],
+          "signer": true
+        },
+        {
+          "name": "oft_store",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SetPauseParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_peer_config",
+      "discriminator": [
+        79,
+        187,
+        168,
+        57,
+        139,
+        140,
+        93,
+        47
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "peer",
+          "writable": true
+        },
+        {
+          "name": "oft_store"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SetPeerConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw_fee",
+      "discriminator": [
+        14,
+        122,
+        231,
+        218,
+        31,
+        238,
+        223,
+        150
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "oft_store"
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "token_escrow",
+          "writable": true
+        },
+        {
+          "name": "token_dest",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "WithdrawFeeParams"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "LzReceiveTypesAccounts",
+      "discriminator": [
+        248,
+        87,
+        167,
+        117,
+        5,
+        251,
+        21,
+        126
+      ]
+    },
+    {
+      "name": "OFTStore",
+      "discriminator": [
+        195,
+        215,
+        104,
+        134,
+        185,
+        195,
+        240,
+        114
+      ]
+    },
+    {
+      "name": "PeerConfig",
+      "discriminator": [
+        181,
+        157,
+        86,
+        198,
+        33,
+        193,
+        94,
+        203
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "OFTReceived",
+      "discriminator": [
+        144,
+        129,
+        112,
+        67,
+        144,
+        152,
+        201,
+        42
+      ]
+    },
+    {
+      "name": "OFTSent",
+      "discriminator": [
+        108,
+        171,
+        219,
+        2,
+        189,
+        21,
+        110,
+        110
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidSender"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidDecimals"
+    },
+    {
+      "code": 6003,
+      "name": "SlippageExceeded"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidTokenDest"
+    },
+    {
+      "code": 6005,
+      "name": "RateLimitExceeded"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidFee"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidMintAuthority"
+    },
+    {
+      "code": 6008,
+      "name": "Paused"
+    }
+  ],
+  "types": [
+    {
+      "name": "EnforcedOptions",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "send",
+            "type": "bytes"
+          },
+          {
+            "name": "send_and_call",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitOFTParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "oft_type",
+            "type": {
+              "defined": {
+                "name": "OFTType"
+              }
+            }
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "shared_decimals",
+            "type": "u8"
+          },
+          {
+            "name": "endpoint_program",
+            "type": {
+              "option": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "LzAccount",
+      "docs": [
+        "same to anchor_lang::prelude::AccountMeta"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pubkey",
+            "type": "pubkey"
+          },
+          {
+            "name": "is_signer",
+            "type": "bool"
+          },
+          {
+            "name": "is_writable",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LzReceiveParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "src_eid",
+            "type": "u32"
+          },
+          {
+            "name": "sender",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "guid",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "message",
+            "type": "bytes"
+          },
+          {
+            "name": "extra_data",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LzReceiveTypesAccounts",
+      "docs": [
+        "LzReceiveTypesAccounts includes accounts that are used in the LzReceiveTypes",
+        "instruction."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "oft_store",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MessagingFee",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "native_fee",
+            "type": "u64"
+          },
+          {
+            "name": "lz_token_fee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OFTFeeDetail",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fee_amount_ld",
+            "type": "u64"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OFTLimits",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "min_amount_ld",
+            "type": "u64"
+          },
+          {
+            "name": "max_amount_ld",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OFTReceipt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amount_sent_ld",
+            "type": "u64"
+          },
+          {
+            "name": "amount_received_ld",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OFTReceived",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "guid",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "src_eid",
+            "type": "u32"
+          },
+          {
+            "name": "to",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount_received_ld",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OFTSent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "guid",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "dst_eid",
+            "type": "u32"
+          },
+          {
+            "name": "from",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount_sent_ld",
+            "type": "u64"
+          },
+          {
+            "name": "amount_received_ld",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OFTStore",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "oft_type",
+            "type": {
+              "defined": {
+                "name": "OFTType"
+              }
+            }
+          },
+          {
+            "name": "ld2sd_rate",
+            "type": "u64"
+          },
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_escrow",
+            "type": "pubkey"
+          },
+          {
+            "name": "endpoint_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "tvl_ld",
+            "type": "u64"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "default_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "pauser",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "unpauser",
+            "type": {
+              "option": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OFTType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Native"
+          },
+          {
+            "name": "Adapter"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PeerConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "peer_address",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "enforced_options",
+            "type": {
+              "defined": {
+                "name": "EnforcedOptions"
+              }
+            }
+          },
+          {
+            "name": "outbound_rate_limiter",
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "RateLimiter"
+                }
+              }
+            }
+          },
+          {
+            "name": "inbound_rate_limiter",
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "RateLimiter"
+                }
+              }
+            }
+          },
+          {
+            "name": "fee_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PeerConfigParam",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "PeerAddress",
+            "fields": [
+              {
+                "array": [
+                  "u8",
+                  32
+                ]
+              }
+            ]
+          },
+          {
+            "name": "FeeBps",
+            "fields": [
+              {
+                "option": "u16"
+              }
+            ]
+          },
+          {
+            "name": "EnforcedOptions",
+            "fields": [
+              {
+                "name": "send",
+                "type": "bytes"
+              },
+              {
+                "name": "send_and_call",
+                "type": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "OutboundRateLimit",
+            "fields": [
+              {
+                "option": {
+                  "defined": {
+                    "name": "RateLimitParams"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "InboundRateLimit",
+            "fields": [
+              {
+                "option": {
+                  "defined": {
+                    "name": "RateLimitParams"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "QuoteOFTParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "dst_eid",
+            "type": "u32"
+          },
+          {
+            "name": "to",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "amount_ld",
+            "type": "u64"
+          },
+          {
+            "name": "min_amount_ld",
+            "type": "u64"
+          },
+          {
+            "name": "options",
+            "type": "bytes"
+          },
+          {
+            "name": "compose_msg",
+            "type": {
+              "option": "bytes"
+            }
+          },
+          {
+            "name": "pay_in_lz_token",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "QuoteOFTResult",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "oft_limits",
+            "type": {
+              "defined": {
+                "name": "OFTLimits"
+              }
+            }
+          },
+          {
+            "name": "oft_fee_details",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "OFTFeeDetail"
+                }
+              }
+            }
+          },
+          {
+            "name": "oft_receipt",
+            "type": {
+              "defined": {
+                "name": "OFTReceipt"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "QuoteSendParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "dst_eid",
+            "type": "u32"
+          },
+          {
+            "name": "to",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "amount_ld",
+            "type": "u64"
+          },
+          {
+            "name": "min_amount_ld",
+            "type": "u64"
+          },
+          {
+            "name": "options",
+            "type": "bytes"
+          },
+          {
+            "name": "compose_msg",
+            "type": {
+              "option": "bytes"
+            }
+          },
+          {
+            "name": "pay_in_lz_token",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RateLimitParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "refill_per_second",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "capacity",
+            "type": {
+              "option": "u64"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RateLimiter",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "capacity",
+            "type": "u64"
+          },
+          {
+            "name": "tokens",
+            "type": "u64"
+          },
+          {
+            "name": "refill_per_second",
+            "type": "u64"
+          },
+          {
+            "name": "last_refill_time",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SendParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "dst_eid",
+            "type": "u32"
+          },
+          {
+            "name": "to",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "amount_ld",
+            "type": "u64"
+          },
+          {
+            "name": "min_amount_ld",
+            "type": "u64"
+          },
+          {
+            "name": "options",
+            "type": "bytes"
+          },
+          {
+            "name": "compose_msg",
+            "type": {
+              "option": "bytes"
+            }
+          },
+          {
+            "name": "native_fee",
+            "type": "u64"
+          },
+          {
+            "name": "lz_token_fee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetOFTConfigParams",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Admin",
+            "fields": [
+              "pubkey"
+            ]
+          },
+          {
+            "name": "Delegate",
+            "fields": [
+              "pubkey"
+            ]
+          },
+          {
+            "name": "DefaultFee",
+            "fields": [
+              "u16"
+            ]
+          },
+          {
+            "name": "Paused",
+            "fields": [
+              "bool"
+            ]
+          },
+          {
+            "name": "Pauser",
+            "fields": [
+              {
+                "option": "pubkey"
+              }
+            ]
+          },
+          {
+            "name": "Unpauser",
+            "fields": [
+              {
+                "option": "pubkey"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetPauseParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "paused",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetPeerConfigParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "remote_eid",
+            "type": "u32"
+          },
+          {
+            "name": "config",
+            "type": {
+              "defined": {
+                "name": "PeerConfigParam"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Version",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "interface",
+            "type": "u64"
+          },
+          {
+            "name": "message",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawFeeParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fee_ld",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}
