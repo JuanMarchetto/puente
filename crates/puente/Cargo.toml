@@ -27,3 +27,6 @@ openssl = { workspace = true }
 base64 = { workspace = true }
 tiny-keccak = { workspace = true }
 ureq = { workspace = true }
+# Wormhole NTT integration: secp256k1 signing for guardian VAAs
+k256 = { version = "0.13", features = ["ecdsa"] }
+hex = "0.4"

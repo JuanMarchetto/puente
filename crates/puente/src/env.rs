@@ -64,7 +64,7 @@ impl PuenteEnv {
 
             match crate::deploy::deploy_solana_program(
                 so_file,
-                std::path::Path::new(&format!("{so_path}.keypair.json")),
+                std::path::Path::new(&so_path.replace(".so", "-keypair.json")),
                 &surfpool.rpc_url,
                 &keypair_path,
             ) {
@@ -89,7 +89,7 @@ impl PuenteEnv {
         let anvil_private_key =
             "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
         let evm_mock_address = match crate::deploy::deploy_evm_contract(
-            "EndpointV2Mock",
+            "src/EndpointV2Mock.sol:EndpointV2Mock",
             &anvil.rpc_url,
             anvil_private_key,
             &[&config.evm.eid.to_string()],

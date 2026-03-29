@@ -12,6 +12,8 @@ pub struct PuenteConfig {
     pub evm: EvmConfig,
     pub relay: RelayConfig,
     pub mock: MockConfig,
+    /// Wormhole NTT integration (optional — only loaded if section present).
+    pub wormhole_ntt: Option<crate::wormhole::WormholeNttConfig>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

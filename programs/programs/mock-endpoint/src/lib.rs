@@ -8,7 +8,7 @@ use instructions::*;
 // After cloning, run: anchor keys sync && anchor build
 // Or: anchor build (generates new keypair), then anchor keys sync, then anchor build again.
 // Puente reads the actual deployed program ID at runtime, so any ID works locally.
-declare_id!("9SLgeXuCP8wegAgBrD7gGiw6Dxm2oazG4NBTfjGg9TpF");
+declare_id!("BXhwdewrRBHfxgQ4nG3b8F1spSbj5ihWL289LBJqHX25");
 
 #[program]
 pub mod mock_endpoint {
