@@ -128,6 +128,9 @@ pub struct DeliveryContext {
     pub evm_endpoint_address: String,
     pub solana_eid: u32,
     pub evm_eid: u32,
+    // ── CCTP fields (optional) ──
+    pub cctp_config: Option<crate::cctp::CctpConfig>,
+    pub cctp_evm_transmitter_address: Option<String>,
 }
 
 pub struct Relay {
@@ -527,6 +530,9 @@ async fn deliver_message_onchain(ctx: &DeliveryContext, msg: &CrossChainMessage)
                 error: Some(e.to_string()),
             },
         }
+    } else if is_cctp_domain(ctx, msg.dst_eid) {
+        // CCTP delivery (domain-based routing)
+        deliver_cctp_message(ctx, msg).await
     } else {
         DeliveryResult {
             message_id: msg_id,
@@ -537,6 +543,132 @@ async fn deliver_message_onchain(ctx: &DeliveryContext, msg: &CrossChainMessage)
             tx_hash: None,
             compute_units: None,
             error: Some(format!("no delivery path for dst_eid={}", msg.dst_eid)),
+        }
+    }
+}
+
+/// Check if a destination ID matches a configured CCTP domain.
+fn is_cctp_domain(ctx: &DeliveryContext, dst_eid: u32) -> bool {
+    if let Some(ref cctp) = ctx.cctp_config {
+        dst_eid == cctp.solana_domain || dst_eid == cctp.evm_domain
+    } else {
+        false
+    }
+}
+
+/// Deliver a CCTP message to the appropriate chain.
+async fn deliver_cctp_message(ctx: &DeliveryContext, msg: &CrossChainMessage) -> DeliveryResult {
+    let msg_id = msg.id;
+    let cctp_config = match &ctx.cctp_config {
+        Some(c) => c.clone(),
+        None => {
+            return DeliveryResult {
+                message_id: msg_id,
+                status: MessageStatus::Failed(FailureReason::RevertOnReceive(
+                    "CCTP not configured".into(),
+                )),
+                tx_hash: None,
+                compute_units: None,
+                error: Some("CCTP not configured".into()),
+            };
+        }
+    };
+
+    if msg.dst_eid == cctp_config.solana_domain {
+        // EVM → Solana CCTP delivery
+        let rpc_url = ctx.solana_rpc_url.clone();
+        let keypair_path = ctx.payer_keypair_path.clone();
+        let payload = msg.payload.clone();
+        let config = cctp_config;
+
+        let result = tokio::task::spawn_blocking(move || {
+            crate::cctp_delivery::deliver_evm_to_solana(
+                &rpc_url,
+                &keypair_path,
+                &payload,
+                &config,
+            )
+        })
+        .await;
+
+        match result {
+            Ok(Ok(tx_hash)) => DeliveryResult {
+                message_id: msg_id,
+                status: MessageStatus::Delivered,
+                tx_hash: Some(tx_hash.into_bytes()),
+                compute_units: None,
+                error: None,
+            },
+            Ok(Err(e)) => DeliveryResult {
+                message_id: msg_id,
+                status: MessageStatus::Failed(FailureReason::RevertOnReceive(e.to_string())),
+                tx_hash: None,
+                compute_units: None,
+                error: Some(e.to_string()),
+            },
+            Err(e) => DeliveryResult {
+                message_id: msg_id,
+                status: MessageStatus::Failed(FailureReason::RevertOnReceive(e.to_string())),
+                tx_hash: None,
+                compute_units: None,
+                error: Some(e.to_string()),
+            },
+        }
+    } else if msg.dst_eid == cctp_config.evm_domain {
+        // Solana → EVM CCTP delivery
+        let evm_rpc = ctx.evm_rpc_url.clone();
+        let transmitter_addr = ctx
+            .cctp_evm_transmitter_address
+            .clone()
+            .unwrap_or_default();
+        let evm_key = ctx.evm_private_key.clone();
+        let payload = msg.payload.clone();
+        let config = cctp_config;
+
+        let result = tokio::task::spawn_blocking(move || {
+            crate::cctp_delivery::deliver_solana_to_evm(
+                &evm_rpc,
+                &transmitter_addr,
+                &evm_key,
+                &payload,
+                &config,
+            )
+        })
+        .await;
+
+        match result {
+            Ok(Ok(tx_hash)) => DeliveryResult {
+                message_id: msg_id,
+                status: MessageStatus::Delivered,
+                tx_hash: Some(tx_hash.into_bytes()),
+                compute_units: None,
+                error: None,
+            },
+            Ok(Err(e)) => DeliveryResult {
+                message_id: msg_id,
+                status: MessageStatus::Failed(FailureReason::RevertOnReceive(e.to_string())),
+                tx_hash: None,
+                compute_units: None,
+                error: Some(e.to_string()),
+            },
+            Err(e) => DeliveryResult {
+                message_id: msg_id,
+                status: MessageStatus::Failed(FailureReason::RevertOnReceive(e.to_string())),
+                tx_hash: None,
+                compute_units: None,
+                error: Some(e.to_string()),
+            },
+        }
+    } else {
+        DeliveryResult {
+            message_id: msg_id,
+            status: MessageStatus::Failed(FailureReason::RevertOnReceive(format!(
+                "unknown CCTP domain: {}",
+                msg.dst_eid
+            ))),
+            tx_hash: None,
+            compute_units: None,
+            error: Some(format!("unknown CCTP domain: {}", msg.dst_eid)),
         }
     }
 }

@@ -125,6 +125,29 @@ impl PuenteEnv {
             }
         }
 
+        // ── Deploy CCTP mock (optional) ──
+        let cctp_evm_address = if let Some(ref cctp_config) = config.cctp {
+            // Derive attester address from the test key for the mock contract
+            let attester_addr = derive_cctp_attester_address(cctp_config);
+            match crate::deploy::deploy_evm_contract(
+                "src/MessageTransmitterMock.sol:MessageTransmitterMock",
+                &anvil.rpc_url,
+                anvil_private_key,
+                &[&cctp_config.evm_domain.to_string(), &attester_addr],
+            ) {
+                Ok(addr) => {
+                    info!(address = %addr, "EVM MessageTransmitterMock deployed");
+                    Some(addr)
+                }
+                Err(e) => {
+                    warn!("CCTP EVM mock deploy failed: {}", e);
+                    None
+                }
+            }
+        } else {
+            None
+        };
+
         // Build delivery context (needed by both relay and WS API)
         let home = std::env::var("HOME").unwrap_or_default();
         let delivery_ctx = crate::relay::DeliveryContext {
@@ -136,6 +159,8 @@ impl PuenteEnv {
             evm_endpoint_address: evm_mock_address.clone(),
             solana_eid: config.solana.eid,
             evm_eid: config.evm.eid,
+            cctp_config: config.cctp.clone(),
+            cctp_evm_transmitter_address: cctp_evm_address.clone(),
         };
         relay.set_delivery_context(delivery_ctx.clone());
 
@@ -186,6 +211,19 @@ impl PuenteEnv {
             info!("evm watcher started");
         }
 
+        // ── Start CCTP watchers (optional) ──
+        if let Some(ref cctp_addr) = cctp_evm_address {
+            if let Some(ref cctp_config) = config.cctp {
+                let _cctp_evm_watcher = crate::cctp_watcher::start_evm_cctp_watcher(
+                    anvil.rpc_url.clone(),
+                    cctp_addr.clone(),
+                    cctp_config.clone(),
+                    relay.message_tx.clone(),
+                );
+                info!("CCTP EVM watcher started");
+            }
+        }
+
         let connection_info = ConnectionInfo {
             surfpool_rpc: surfpool.rpc_url.clone(),
             surfpool_ws: surfpool.ws_url.clone(),
@@ -225,6 +263,31 @@ impl PuenteEnv {
         std::fs::remove_file(".puente.json").ok();
         Ok(())
     }
+}
+
+/// Derive the Ethereum address from the CCTP attester private key.
+fn derive_cctp_attester_address(config: &crate::cctp::CctpConfig) -> String {
+    let key_hex = config
+        .attester_key
+        .as_deref()
+        .unwrap_or("cfb12303a19cde580bb4dd771639b0d26bc68353645571a8cff516ab2ee113a0");
+
+    // Derive address from secp256k1 public key
+    if let Ok(key_bytes) = hex::decode(key_hex) {
+        if let Ok(signing_key) = k256::ecdsa::SigningKey::from_bytes(key_bytes.as_slice().into()) {
+            let verifying_key = signing_key.verifying_key();
+            let public_key = verifying_key.to_encoded_point(false);
+            // Ethereum address = last 20 bytes of keccak256(uncompressed_pubkey[1..])
+            use tiny_keccak::{Hasher, Keccak};
+            let mut hasher = Keccak::v256();
+            hasher.update(&public_key.as_bytes()[1..]); // skip 0x04 prefix
+            let mut hash = [0u8; 32];
+            hasher.finalize(&mut hash);
+            return format!("0x{}", hex::encode(&hash[12..32]));
+        }
+    }
+    // Fallback: zero address (mock will accept any signer)
+    "0x0000000000000000000000000000000000000000".to_string()
 }
 
 fn chrono_now() -> String {

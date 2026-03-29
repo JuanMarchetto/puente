@@ -12,6 +12,8 @@ pub struct PuenteConfig {
     pub evm: EvmConfig,
     pub relay: RelayConfig,
     pub mock: MockConfig,
+    /// Circle CCTP integration (optional — only loaded if section present).
+    pub cctp: Option<crate::cctp::CctpConfig>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
