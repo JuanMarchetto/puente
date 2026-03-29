@@ -39,6 +39,24 @@ pub enum PuenteError {
 
     #[error("toml parse error: {0}")]
     Toml(#[from] toml::de::Error),
+
+    #[error("RPC error: {message}")]
+    RpcError { message: String },
+
+    #[error("relay channel closed")]
+    RelayShutdown,
+
+    #[error("delivery failed: {message}")]
+    DeliveryFailed { message: String },
+
+    #[error("CCTP attestation failed: {message}")]
+    CctpAttestation { message: String },
+
+    #[error("CCTP message parse error: {message}")]
+    CctpMessageParse { message: String },
+
+    #[error("CCTP nonce {nonce} already used on domain {domain}")]
+    CctpNonceReplay { domain: u32, nonce: u64 },
 }
 
 pub type Result<T> = std::result::Result<T, PuenteError>;
