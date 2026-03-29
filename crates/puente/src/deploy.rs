@@ -102,6 +102,9 @@ pub fn deploy_evm_contract(
         args.extend(constructor_args);
     }
 
+    // Foundry 1.5+ requires explicit --broadcast to actually send the tx
+    args.push("--broadcast");
+
     let output = Command::new("forge")
         .args(&args)
         .current_dir(&contracts_dir)
@@ -119,8 +122,10 @@ pub fn deploy_evm_contract(
     }
 
     let stdout = String::from_utf8_lossy(&output.stdout);
-    // Parse "Deployed to: 0x..." from output
-    for line in stdout.lines() {
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    let combined = format!("{stdout}\n{stderr}");
+    // Parse "Deployed to: 0x..." from output (may be in stdout or stderr)
+    for line in combined.lines() {
         if line.contains("Deployed to:") {
             let addr = line
                 .split("Deployed to:")
@@ -130,6 +135,14 @@ pub fn deploy_evm_contract(
             info!(address = %addr, "EVM contract deployed");
             return Ok(addr);
         }
+    }
+
+    // Log all output for debugging
+    if !stdout.is_empty() {
+        info!("forge stdout: {stdout}");
+    }
+    if !stderr.is_empty() {
+        info!("forge stderr: {stderr}");
     }
 
     Err(PuenteError::MockDeploy {
@@ -224,7 +237,7 @@ pub fn call_initialize_mock(
 
 /// Find Solana CLI 2.2.x for Surfpool-compatible deployment.
 /// Falls back to the default `solana` on PATH.
-fn find_solana_2x_cli() -> String {
+pub fn find_solana_2x_cli() -> String {
     let home = std::env::var("HOME").unwrap_or_default();
     let releases_dir = format!("{home}/.local/share/solana/install/releases");
     if let Ok(entries) = std::fs::read_dir(&releases_dir) {

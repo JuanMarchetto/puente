@@ -1,0 +1,17 @@
+[solana]
+rpc_port = 8899
+ws_port = 8900
+eid = 40168
+
+[evm]
+rpc_port = 8545
+eid = 40231
+
+[relay]
+api_port = 9876
+mode = "Auto"
+channel_capacity = 4096
+
+[mock]
+quote_fee_lamports = 1000000
+mock_so_path = "programs/target/deploy/mock_endpoint.so"

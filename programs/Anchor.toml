@@ -7,7 +7,7 @@ resolution = false
 skip-lint = false
 
 [programs.localnet]
-mock_endpoint = "8rNtRkiuYRn4bUQEyaZuLiBABwpy8t4kSCJixfEU94ev"
+mock_endpoint = "BXhwdewrRBHfxgQ4nG3b8F1spSbj5ihWL289LBJqHX25"
 
 [registry]
 url = "https://api.apr.dev"

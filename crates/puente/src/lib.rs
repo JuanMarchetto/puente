@@ -10,6 +10,9 @@ pub mod relay;
 pub mod surfpool;
 pub mod types;
 pub mod watcher;
+pub mod wormhole;
+pub mod wormhole_delivery;
+pub mod wormhole_watcher;
 pub mod ws_api;
 
 pub use config::PuenteConfig;

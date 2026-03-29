@@ -39,6 +39,15 @@ pub enum PuenteError {
 
     #[error("toml parse error: {0}")]
     Toml(#[from] toml::de::Error),
+
+    #[error("RPC error: {message}")]
+    RpcError { message: String },
+
+    #[error("relay channel closed")]
+    RelayShutdown,
+
+    #[error("delivery failed: {message}")]
+    DeliveryFailed { message: String },
 }
 
 pub type Result<T> = std::result::Result<T, PuenteError>;
